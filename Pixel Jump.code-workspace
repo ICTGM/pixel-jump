@@ -1,0 +1,17 @@
+{
+  "folders": [
+    { "name": "Pixel Jump", "path": "." }
+  ],
+  "settings": {
+    "files.encoding": "utf8",
+    "editor.tabSize": 2,
+    "liveServer.settings.root": "/",
+    "liveServer.settings.port": 5500
+  },
+  "extensions": {
+    "recommendations": [
+      "ritwickdey.LiveServer",
+      "sst-dev.opencode"
+    ]
+  }
+}

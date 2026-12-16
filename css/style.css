@@ -1,0 +1,113 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #1b2433;
+  overflow: hidden;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+body { display: flex; align-items: center; justify-content: center; }
+
+#wrap { position: relative; width: 960px; height: 540px; }
+
+#game { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+
+.hidden { display: none !important; }
+
+/* Pantallas (inicio, pausa, nivel completado, fin) */
+.overlay {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(20, 30, 45, 0.35);
+}
+
+.panel {
+  background: #fffaf3;
+  border: 4px solid #8a5524;
+  border-radius: 14px;
+  padding: 18px 28px 20px;
+  min-width: 320px;
+  max-width: 90%;
+  max-height: 94%;
+  overflow: auto;
+  text-align: center;
+  color: #3b2a1a;
+  box-shadow: 0 6px 0 #5e3a17;
+}
+
+.panel h1 { margin: 2px 0 4px; font-size: 40px; color: #c4552f; letter-spacing: 1px; }
+.panel h2 { margin: 4px 0 10px; font-size: 28px; color: #c4552f; }
+.sub { margin: 4px 0 12px; color: #6b5440; }
+
+#logo { display: block; margin: 0 auto; }
+
+button {
+  font: inherit;
+  font-size: 17px;
+  display: block;
+  width: 100%;
+  margin: 8px 0 0;
+  padding: 9px 16px;
+  border: 3px solid #8a5524;
+  border-radius: 9px;
+  background: #fff;
+  color: #5e3a17;
+  cursor: pointer;
+}
+button:hover { background: #fdecd8; }
+button.primary { background: #d97757; color: #fff; border-color: #a24f32; font-weight: bold; font-size: 20px; }
+button.primary:hover { background: #e58a6b; }
+
+.code-row { display: flex; gap: 8px; margin-top: 10px; }
+.code-row input {
+  flex: 1; min-width: 0;
+  font: inherit; font-size: 17px; text-transform: uppercase; text-align: center;
+  padding: 8px; border: 3px solid #8a5524; border-radius: 9px;
+}
+.code-row button { width: auto; margin: 0; font-size: 15px; }
+
+.error { color: #c92a2a; min-height: 1em; margin: 6px 0 0; font-size: 14px; }
+
+.records { font-size: 14px; color: #6b5440; margin-top: 6px; }
+.records table { margin: 4px auto 0; border-collapse: collapse; }
+.records td { padding: 1px 10px; }
+
+.help { display: flex; flex-direction: column; gap: 2px; margin-top: 10px; font-size: 13px; color: #7a6450; }
+
+.stats { font-size: 18px; line-height: 1.6; margin-bottom: 6px; }
+.badge { display: inline-block; background: #40c057; color: #fff; font-size: 12px; padding: 1px 7px; border-radius: 6px; margin-left: 6px; vertical-align: 2px; }
+
+/* Botón de pausa en pantalla */
+.hud-btn {
+  position: absolute; top: 46px; right: 10px;
+  width: 44px; height: 40px; margin: 0; padding: 0;
+  font-weight: bold; font-size: 16px;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+/* Controles táctiles */
+#touch { position: absolute; left: 0; right: 0; bottom: 3%; display: flex; justify-content: space-between; padding: 0 2%; pointer-events: none; }
+#touch > div { display: flex; gap: 12px; }
+#touch > div { width: 24%; }
+#touch .touch-right { justify-content: flex-end; }
+#touch button {
+  pointer-events: auto;
+  width: 50%; max-width: 90px; height: auto; aspect-ratio: 1.25; margin: 0;
+  font-size: clamp(12px, 2.6vw, 26px);
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(138, 85, 36, 0.8);
+  touch-action: none;
+}
+#touch .touch-right button { width: 80%; max-width: 140px; aspect-ratio: 1.7; font-size: clamp(11px, 2vw, 20px); font-weight: bold; }
+#touch button.on { background: rgba(217, 119, 87, 0.85); color: #fff; }
+
+/* Aviso para girar el móvil (solo táctil y en vertical) */
+#rotateHint { display: none; position: fixed; top: 16px; left: 0; right: 0; text-align: center; color: #fffaf3; font-size: 15px; }
+@media (orientation: portrait) and (pointer: coarse) {
+  #rotateHint { display: block; }
+}

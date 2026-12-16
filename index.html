@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Pixel Jump</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="rotateHint">Gira el móvil para jugar mejor</div>
+  <div id="wrap">
+    <canvas id="game"></canvas>
+
+    <!-- Botón de pausa (sirve para ratón y pantallas táctiles) -->
+    <button id="btnPause" class="hud-btn hidden" aria-label="Pausa">II</button>
+
+    <!-- Controles táctiles (solo se muestran en móvil/tablet) -->
+    <div id="touch" class="hidden">
+      <div class="touch-left">
+        <button data-key="left" aria-label="Izquierda">&#9664;</button>
+        <button data-key="right" aria-label="Derecha">&#9654;</button>
+      </div>
+      <div class="touch-right">
+        <button data-key="jump" aria-label="Saltar">Saltar</button>
+      </div>
+    </div>
+
+    <!-- Pantalla de inicio -->
+    <div id="menu" class="overlay">
+      <div class="panel">
+        <canvas id="logo" width="140" height="90"></canvas>
+        <h1>Pixel Jump</h1>
+        <p class="sub">Salta de bloque en bloque, evita la lava y llega a la bandera.</p>
+        <button id="btnPlay" class="primary">Jugar</button>
+        <div class="code-row">
+          <input id="codeInput" maxlength="7" placeholder="3-A7F3" autocomplete="off" spellcheck="false">
+          <button id="btnCode">Jugar código</button>
+        </div>
+        <p id="codeError" class="error"></p>
+        <div id="menuRecords" class="records"></div>
+        <div class="help">
+          <span><b>&larr; &rarr;</b> / <b>A D</b> moverse</span>
+          <span><b>Espacio</b> / <b>&uarr;</b> saltar (mantén para saltar más)</span>
+          <span><b>P</b> / <b>Esc</b> pausa</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pausa -->
+    <div id="pause" class="overlay hidden">
+      <div class="panel">
+        <h2>Pausa</h2>
+        <p class="sub">Código del nivel: <b id="pCode"></b></p>
+        <button id="btnResume" class="primary">Continuar</button>
+        <button id="btnRestart">Reiniciar nivel</button>
+        <button id="btnHome">Volver al inicio</button>
+      </div>
+    </div>
+
+    <!-- Nivel completado -->
+    <div id="complete" class="overlay hidden">
+      <div class="panel">
+        <h2 id="cTitle"></h2>
+        <div id="cStats" class="stats"></div>
+        <p class="sub">Código del nivel: <b id="cCode"></b></p>
+        <button id="btnNext" class="primary">Siguiente nivel</button>
+      </div>
+    </div>
+
+    <!-- Fin de la partida -->
+    <div id="gameover" class="overlay hidden">
+      <div class="panel">
+        <h2>Fin de la partida</h2>
+        <p class="sub" id="goText"></p>
+        <button id="btnRetry" class="primary">Jugar de nuevo</button>
+        <button id="btnGoHome">Volver al inicio</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Orden importante: cada archivo usa lo que definen los anteriores -->
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/level.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
